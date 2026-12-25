@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "efs-cost-estimate"
+version = "1.1.1"
+description = "Estimate the Amazon EFS cost of one user or folder on a shared file system"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT-0" }
+dependencies = []
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: POSIX :: Linux",
+    "License :: OSI Approved :: MIT No Attribution License (MIT-0)",
+]
+
+[project.scripts]
+efs-cost-estimate = "efs_cost_estimate:main"
+
+[tool.setuptools]
+py-modules = ["efs_cost_estimate"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "S", "C90", "PL", "UP", "SIM", "RET", "ARG", "PTH", "D", "N"]
+ignore = ["D203", "D213"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "D", "PLR2004", "PLR0913", "PLR0917", "PLC0415", "SLF001", "PTH", "UP031", "N802"]
+
+[tool.mypy]
+strict = true
+
+[tool.bandit]
+exclude_dirs = []
+
+[tool.pylint.main]
+max-line-length = 100
+max-module-lines = 1200  # the tool is one self-contained file by design
+
+[tool.pylint.messages_control]
+disable = ["fixme"]
